@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+    <!-- High-resolution favicon for Retina & Mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <link rel="manifest" href="site.webmanifest">
+
+	<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Sheanarap Foods Restaurant - Ordering Form</title>
+    <style>
+    body {
+        background: linear-gradient(120deg, #0038A8, #CE1126);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+         nav.navbar {
+            background: linear-gradient(90deg, #0038A8, #CE1126);
+            border-bottom: 4px solid #FCD116;
+        }
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .navbar a.btn {
+            color: white;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+        .navbar a.btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+            transition: all 0.2s ease-in-out;
+        }
+    h1, h2, h4 {
+        color: #FCD116;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+        font-weight: bold;
+        text-align: center;
+    }
+    .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .menu-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        margin-right: 10px;
+        border-radius: 10px;
+        border: 2px solid #FCD116;
+    }
+    .menu-item label {
+        flex: 1;
+        font-weight: 500;
+    }
+    .total-section {
+        margin-top: 30px;
+        text-align: right;
+        font-weight: bold;
+        color: #fff;
+    }
+    #orderSummary {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border: 3px solid #FCD116;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    #total {
+        font-weight: bold;
+        color: white;
+    }
+    .cust-info {
+        margin: 1rem 0;
+        padding: 1rem;
+        background: white;
+        border-radius: 10px;
+        border: 2px solid #FCD116;
+    }
+    .cust-info label {
+        display: block;
+        font-weight: 600;
+        color: #0038A8;
+        margin: 0.5rem 0 0.2rem;
+    }
+    .cust-info input {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        margin: 0.5rem 0.5rem 0 0;
+        padding: 0.6rem 1.2rem;
+        border: none;
+        background: #0038A8;
+        color: white;
+        cursor: pointer;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: 0.3s ease;
+    }
+    button:hover {
+        background: #CE1126;
+        transform: scale(1.05);
+    }
+    #resetBtn {
+        background: gray;
+    }
+    #resetBtn:hover {
+        background: #6c757d;
+    }
+    .opening-hours {
+            background-color: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-style: italic;
+        }
+    .allergens {
+            margin-top: 20px auto 0;
+            font-size: 0.9rem;
+            color: black;
+            text-align: center;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: block;
+            background: #fffbea;
+        }
+    footer {
+            box-sizing: border-box;
+            position: relative;
+            margin-top: 10px;
+            min-height: 10vh;
+            padding: 10px 10px;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            background: linear-gradient(120deg, #0038A8, #CE1126);
+        }
+    </style>
+</head>
+<body>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg mb-4">
+            <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">Sheanarap Foods</a>
+            <div>
+                <a href="index.html" class="btn btn-warning me-2">Home</a>
+                <a href="ordering.html" class="btn btn-success me-2">Order Now</a>
+                <a href="contact.html" class="btn btn-info">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+<div class="container">
+    <h2 class="text-center mb-4"> Place Your Order</h2>
+    <form id="orderForm">
+        <div class="row">
+
+            <div class="col-md-6">
+                <h4>Menu</h4>
+                
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Adobo" data-price="250.00">
+                    <img src="Adobo.jpg" alt="Adobo">
+                    <label>Adobo - ₱250.00</label>
+                    <input type="number" name="qtyAdobo" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pancit Canton" data-price="145.00">
+                    <img src="Pancit Canton.jpg" alt="Pancit Canton">
+                    <label>Pancit Canton - ₱145.00</label>
+                    <input type="number" name="qtyPancitCanton" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Lechon" data-price="250.00">
+                    <img src="Lechon.jpg" alt="Lechon">
+                    <label>Lechon - ₱250.00</label>
+                    <input type="number" name="qtyLechon" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Sinigang" data-price="250.00">
+                    <img src="Sinigang.jpg" alt="Sinigang">
+                    <label>Sinigang - ₱250.00</label>
+                    <input type="number" name="qtySinigang" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Kare-Kare" data-price="380.00">
+                    <img src="Kare-Kare.jpg" alt="Kare-Kare">
+                    <label>Kare-Kare - ₱380.00</label>
+                    <input type="number" name="qtyKare-Kare" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+                    
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Kaldareta" data-price="330.00">
+                    <img src="Kaldareta.jpg" alt="Kaldareta">
+                    <label>Kaldareta - ₱330.00</label>
+                    <input type="number" name="qtyKaldareta" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Afritada" data-price="250.00">
+                    <img src="Afritada.jpg" alt="Afritada">
+                    <label>Afritada - ₱250.00</label>
+                    <input type="number" name="qtyAfritada" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Menudo" data-price="280.00">
+                    <img src="Menudo.jpg" alt="Menudo">
+                    <label>Menudo - ₱280.00</label>
+                    <input type="number" name="qtyMenudo" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Halo-Halo" data-price="99.00">
+                    <img src="Halo-Halo.jpg" alt="Halo-Halo">
+                    <label>Halo-Halo - ₱99.00</label>
+                    <input type="number" name="qtyHalo-Halo" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Leche Flan" data-price="60.00">
+                    <img src="Leche Flan.jpg" alt="Leche Flan">
+                    <label>Leche Flan - ₱60.00</label>
+                    <input type="number" name="qtyLecheFlan" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Bibingka" data-price="50.00">
+                    <img src="Bibingka.jpg" alt="Bibingka">
+                    <label>Bibingka - ₱50.00</label>
+                    <input type="number" name="qtyBibingka" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Puto" data-price="90.00">
+                    <img src="Puto.jpg" alt="Puto">
+                    <label>Puto - ₱90.00</label>
+                    <input type="number" name="qtyPuto" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pinakbet" data-price="120.00">
+                    <img src="Pinakbet.jpg" alt="Pinakbet">
+                    <label>Pinakbet - ₱120.00</label>
+                    <input type="number" name="qtyPinakbet" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Shanghai Roll" data-price="110.00">
+                    <img src="Shanghai Roll.jpg" alt="Shanghai Roll">
+                    <label>Shanghai Roll - ₱110.00</label>
+                    <input type="number" name="qtyShanghaiRoll" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Palabok" data-price="95.00">
+                    <img src="Palabok.jpg" alt="Palabok">
+                    <label>Palabok - ₱95.00</label>
+                    <input type="number" name="qtyPalabok" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Gising-gising" data-price="180.00">
+                    <img src="Gising-gising.jpg" alt="Gising-gising">
+                    <label>Gising-gising - ₱180.00</label>
+                    <input type="number" name="qtyGising-gising" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Sinigang na Baboy" data-price="270.00">
+                    <img src="Sinigang na Baboy.jpg" alt="Sinigang na Baboy">
+                    <label>Sinigang na Baboy - ₱270.00</label>
+                    <input type="number" name="qtySinigangnaBaboy" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Sinigang na ulo ng Salmon" data-price="350.00">
+                    <img src="Sinigang na ulo ng Salmon.jpg" alt="Sinigang na ulo ng Salmon">
+                    <label>Sinigang na ulo ng Salmon - ₱350.00</label>
+                    <input type="number" name="qtySinigangnaulongSalmon" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Grilled Tuna" data-price="350.00">
+                    <img src="Grilled Tuna.jpg" alt="Grilled Tuna">
+                    <label>Grilled Tuna - ₱350.00</label>
+                    <input type="number" name="qtyGrilledTuna" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Sinantolan" data-price="90.00">
+                    <img src="Sinantolan.jpg" alt="Sinantolan">
+                    <label>Sinantolan - ₱90.00</label>
+                    <input type="number" name="qtySinantolan" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Tortang Talong" data-price="100.00">
+                    <img src="Tortang Talong.jpg" alt="Tortang Talong">
+                    <label>Tortang Talong - ₱100.00</label>
+                    <input type="number" name="qtyTortangTalong" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Ginataang Laing" data-price="100.00">
+                    <img src="Ginataang Laing.jpg" alt="Ginataang Laing">
+                    <label>Ginataang Laing - ₱100.00</label>
+                    <input type="number" name="qtyGinataangLaing" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Ginataang Kalabasa at Sitaw" data-price="150.00">
+                    <img src="Ginataang Kalabasa at Sitaw.jpg" alt="Ginataang Kalabasa at Sitaw">
+                    <label>Ginataang Kalabasa at Sitaw - ₱150.00</label>
+                    <input type="number" name="qtyGinataangKalabasaatSitaw" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pancake" data-price="170.00">
+                    <img src="Pancake.jpg" alt="Pancake">
+                    <label>Pancake - ₱170.00</label>
+                    <input type="number" name="qtyPancake" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Cinnamon Roll" data-price="90.00">
+                    <img src="Cinnamon Roll.jpg" alt="Cinnamon Roll">
+                    <label>Cinnamon Roll - ₱90.00</label>
+                    <input type="number" name="qtyCinnamonRoll" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Carbonara" data-price="160.00">
+                    <img src="Carbonara.jpg" alt="Carbonara">
+                    <label>Carbonara - ₱160.00</label>
+                    <input type="number" name="qtyCarbonara" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Spaghetti" data-price="160.00">
+                    <img src="Spaghetti.jpg" alt="Spaghetti">
+                    <label>Spaghetti - ₱160.00</label>
+                    <input type="number" name="qtySpaghetti" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Cake" data-price="125.00">
+                    <img src="Cake.jpg" alt="Cake">
+                    <label>Cake - ₱125.00</label>
+                    <input type="number" name="qtyCake" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pie" data-price="90.00">
+                    <img src="Pie.jpg" alt="Pie">
+                    <label>Pie - ₱90.00</label>
+                    <input type="number" name="qtyPie" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="White Rice" data-price="20.00">
+                    <img src="White Rice.jpg" alt="White Rice">
+                    <label>White Rice - ₱20.00</label>
+                    <input type="number" name="qtyWhiteRice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Yongchao Rice" data-price="60.00">
+                    <img src="Yongchao Rice.jpg" alt="Yongchao Rice">
+                    <label>Yongchao Rice - ₱60.00</label>
+                    <input type="number" name="qtyYongchaoRice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Garlic Rice" data-price="30.00">
+                    <img src="Garlic Rice.jpg" alt="Garlic Rice">
+                    <label>Garlic Rice - ₱30.00</label>
+                    <input type="number" name="qtyGarlicRice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Bacon with Sandwich" data-price="220.00">
+                    <img src="Bacon with Sandwich.jpg" alt="Bacon with Sandwich">
+                    <label>Bacon with Sandwich - ₱220.00</label>
+                    <input type="number" name="qtyBaconwithSandwich" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Ham with Sandwich" data-price="220.00">
+                    <img src="Ham with Sandwich.jpg" alt="Ham with Sandwich">
+                    <label>Ham with Sandwich - ₱220.00</label>
+                    <input type="number" name="qtyHamwithSandwich" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Tinapa with Rice" data-price="135.00">
+                    <img src="Tinapa with Rice.jpg" alt="Tinapa with Rice">
+                    <label>Tinapa with Rice - ₱135.00</label>
+                    <input type="number" name="qtyTinapawithRice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Longganisa with Egg" data-price="150.00">
+                    <img src="Longganisa with Egg.jpg" alt="Longganisa with Egg">
+                    <label>Longganisa with Egg - ₱150.00</label>
+                    <input type="number" name="qtyLongganisawithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Tapsilog with Egg" data-price="150.00">
+                    <img src="Tapsilog with Egg.jpg" alt="Tapsilog with Egg">
+                    <label>Tapsilog with Egg - ₱150.00</label>
+                    <input type="number" name="qtyTapsilogwithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pork Tocino with Egg" data-price="150.00">
+                    <img src="Pork Tocino with Egg.jpg" alt="Pork Tocino with Egg">
+                    <label>Pork Tocino with Egg - ₱150.00</label>
+                    <input type="number" name="qtyPorkTocinowithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Daing na Bangus with Egg" data-price="150.00">
+                    <img src="Daing na Bangus with Egg.jpg" alt="Daing na Bangus with Egg">
+                    <label>Daing na Bangus with Egg - ₱150.00</label>
+                    <input type="number" name="qtyDaingnaBanguswithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Chicken with Egg" data-price="180.00">
+                    <img src="Chicken with Egg.jpg" alt="Chicken with Egg">
+                    <label>Chicken with Egg - ₱180.00</label>
+                    <input type="number" name="qtyChickenwithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Pork Chop with Egg" data-price="180.00">
+                    <img src="Pork Chop with Egg.jpg" alt="Pork Chop with Egg">
+                    <label>Pork Chop with Egg - ₱180.00</label>
+                    <input type="number" name="qtyPorkChopwithEgg" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Fried Dilis" data-price="100.00">
+                    <img src="Fried Dilis.jpg" alt="Fried Dilis">
+                    <label>Fried Dilis - ₱100.00</label>
+                    <input type="number" name="qtyFriedDilis" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Fried Pusit" data-price="250.00">
+                    <img src="Fried Pusit.jpg" alt="Fried Pusit">
+                    <label>Fried Pusit - ₱250.00</label>
+                    <input type="number" name="qtyFriedPusit" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Adobong Pusit" data-price="250.00">
+                    <img src="Adobong Pusit.jpg" alt="Adobong Pusit">
+                    <label>Adobong Pusit - ₱250.00</label>
+                    <input type="number" name="qtyAdobongPusit" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Inihaw na Pusit" data-price="380.00">
+                    <img src="Inihaw na Pusit.jpg" alt="Inihaw na Pusit">
+                    <label>Inihaw na Pusit - ₱380.00</label>
+                    <input type="number" name="qtyInihawnaPusit" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Halabos na Hipon" data-price="380.00">
+                    <img src="Halabos na Hipon.jpg" alt="Halabos na Hipon">
+                    <label>Halabos na Hipon - ₱380.00</label>
+                    <input type="number" name="qtyHalabosnaHipon" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Bulalo" data-price="400.00">
+                    <img src="Bulalo.jpg" alt="Bulalo">
+                    <label>Bulalo - ₱400.00</label>
+                    <input type="number" name="qtyBulalo" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Crispy Pata" data-price="550.00">
+                    <img src="Crispy Pata.jpg" alt="Crispy Pata">
+                    <label>Crispy Pata - ₱550.00</label>
+                    <input type="number" name="qtyCrispyPata" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Salad" data-price="230.00">
+                    <img src="Salad.jpg" alt="Salad">
+                    <label>Salad - ₱230.00</label>
+                    <input type="number" name="qtySalad" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Samalamig" data-price="130.00">
+                    <img src="Samalamig.jpg" alt="Samalamig">
+                    <label>Samalamig - ₱130.00</label>
+                    <input type="number" name="qtySamalamig" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Bottled Water" data-price="40.00">
+                    <img src="Bottled Water.jpg" alt="Bottled Water">
+                    <label>Bottled Water - ₱40.00</label>
+                    <input type="number" name="qtyBottledWater" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Iced Tea" data-price="80.00">
+                    <img src="Iced Tea.jpg" alt="Iced Tea">
+                    <label>Iced Tea - ₱80.00</label>
+                    <input type="number" name="qtyIcedTea" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Mango Smoothie" data-price="160.00">
+                    <img src="Mango Smoothie.jpg" alt="Mango Smoothie">
+                    <label>Mango Smoothie - ₱160.00</label>
+                    <input type="number" name="qtyMangoSmoothie" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Watermelon Shake" data-price="160.00">
+                    <img src="Watermelon Shake.jpg" alt="Watermelon Shake">
+                    <label>Watermelon Shake - ₱160.00</label>
+                    <input type="number" name="qtyWatermelonShake" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Sago at Gulaman" data-price="100.00">
+                    <img src="Sago at Gulaman.jpg" alt="Sago at Gulaman">
+                    <label>Sago at Gulaman - ₱100.00</label>
+                    <input type="number" name="qtySagoatGulaman" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Apple Juice" data-price="160.00">
+                    <img src="Apple Juice.jpg" alt="Apple Juice">
+                    <label>Apple Juice - ₱160.00</label>
+                    <input type="number" name="qtyAppleJuice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Orange Juice" data-price="160.00">
+                    <img src="Orange Juice.jpg" alt="Orange Juice">
+                    <label>Orange Juice - ₱160.00</label>
+                    <input type="number" name="qtyOrangeJuice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Melon Juice" data-price="160.00">
+                    <img src="Melon Juice.jpg" alt="Melon Juice">
+                    <label>Melon Juice - ₱160.00</label>
+                    <input type="number" name="qtyMelonJuice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Strawberry Juice" data-price="180.00">
+                    <img src="Strawberry Juice.jpg" alt="Strawberry Juice">
+                    <label>Strawberry Juice - ₱180.00</label>
+                    <input type="number" name="qtyStrawberryJuice" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Red Wine" data-price="380.00">
+                    <img src="Red Wine.jpg" alt="Red Wine">
+                    <label>Red Wine - ₱380.00</label>
+                    <input type="number" name="qtyRedWine" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Soda" data-price="90.00">
+                    <img src="Soda.jpg" alt="Soda">
+                    <label>Soda - ₱90.00</label>
+                    <input type="number" name="qtySoda" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Brewed Coffee" data-price="85.00">
+                    <img src="Brewed Coffee.jpg" alt="Brewed Coffee">
+                    <label>Brewed Coffee - ₱85.00</label>
+                    <input type="number" name="qtyBrewedCoffee" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Hot Chocolate" data-price="90.00">
+                    <img src="Hot Chocolate.jpg" alt="Hot Chocolate">
+                    <label>Hot Chocolate - ₱90.00</label>
+                    <input type="number" name="qtyHotChocolate" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Lemonnade" data-price="75.00">
+                    <img src="Lemonnade.jpg" alt="Lemonnade">
+                    <label>Lemonnade - ₱75.00</label>
+                    <input type="number" name="qtyLemonnade" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Milk Tea" data-price="110.00">
+                    <img src="Milk Tea.jpg" alt="Milk Tea">
+                    <label>Milk Tea - ₱110.00</label>
+                    <input type="number" name="qtyMilkTea" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="San Miguel Light Bucket" data-price="450.00">
+                    <img src="San Miguel Light Bucket.jpg" alt="San Miguel Light Bucket">
+                    <label>San Miguel Light Bucket - ₱450.00</label>
+                    <input type="number" name="qtySanMiguelLightBucket" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Red Horse" data-price="100.00">
+                    <img src="Red Horse.jpg" alt="Red Horse">
+                    <label>Red Horse - ₱100.00</label>
+                    <input type="number" name="qtyRedHorse" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Beer Bucket" data-price="450.00">
+                    <img src="Beer Bucket.jpg" alt="Beer Bucket">
+                    <label>Beer Bucket - ₱450.00</label>
+                    <input type="number" name="qtyBeerBucket" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Alfonso" data-price="160.00">
+                    <img src="Alfonso.jpg" alt="Alfonso">
+                    <label>Alfonso - ₱160.00</label>
+                    <input type="number" name="qtyAlfonso" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Fundador" data-price="850.00">
+                    <img src="Fundador.jpg" alt="Fundador">
+                    <label>Fundador - ₱850.00</label>
+                    <input type="number" name="qtyFundador" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Johnnie Walker" data-price="1400.00">
+                    <img src="Johnnie Walker.jpg" alt="Johnnie Walker">
+                    <label>Johnnie Walker - ₱1400.00</label>
+                    <input type="number" name="qtyJohnnieWalker" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Tequila" data-price="800.00">
+                    <img src="Tequila.jpg" alt="Tequila">
+                    <label>Tequila - ₱800.00</label>
+                    <input type="number" name="qtyTequila" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Chivas Regal" data-price="2500.00">
+                    <img src="Chivas Regal.jpg" alt="Chivas Regal">
+                    <label>Chivas Regal - ₱2500.00</label>
+                    <input type="number" name="qtyChivasRegal" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+
+                <div class="menu-item">
+                    <input type="checkbox" name="item" value="Tanduay" data-price="350.00">
+                    <img src="Tanduay.jpg" alt="Tanduay">
+                    <label>Tanduay - ₱350.00</label>
+                    <input type="number" name="qtyTanduay" class="form-control w-25" min="1" placeholder="Qty">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h4> Customer Details </h4>
+                
+                <div class="mb-3">
+                    <label for="custName" class="form-label text-white">Name:</label>
+                    <input type="text" id="custName" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="custContact" class="form-label text-primary">Contact Number:</label>
+                    <input type="text" id="custContact" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="custAddress" class="form-label text-danger">Address:</label>
+                    <textarea id="custAddress" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div id="orderSummary" class="mt-3"></div>
+
+                <div class="total-section mt-3">
+                    <p><strong>Total:</strong> ₱<span id="total">0</span></p>
+                    <button type="submit" class="btn btn-success">Place Order</button>
+                    <button type="reset" class="btn btn-danger">Reset</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+        <div class="opening-hours">
+            <i class="fas fa-clock me-2"></i> <br>
+            <span id="openingHours">Open: 9:00 AM - 10:00 PM</span>
+        </div>
+
+        <div class="allergens text-center mt-3">
+        ⚠️<strong>Common Allergens: </strong> <br>Alcohol | Crustaceans | Dairy | Eggs | Fish | Gluten | Milk | Mollusks | Peanuts | Sesame | Shellfish | Soy | Tree Nuts | Wheat <span id="allergenList"></span>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sheanarap Foods Restaurant. All Rights Reserved.</p>
+            <p>Contact us: sheanarapfoods@gmail.com | Phone: +63 912 345 6789 </p>
+        </footer>
+    </div>
+
+    <script type="py" src="main2.py"></script>
+</body>
+</html>
